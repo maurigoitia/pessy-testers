@@ -101,7 +101,11 @@ def config(system, rules, provider=None, key_file=None):
                            "permissions": rules}},
     }
     if key_file:
-        cfg["providers"] = {provider: {"settings": {"apiKey": "{file:" + str(key_file) + "}"}}}
+        settings = {"apiKey": "{file:" + str(key_file) + "}"}
+        # Pessy: Amazon Bedrock con clave de API (bearer); la región no viene en la clave.
+        if provider == "amazon-bedrock":
+            settings["region"] = "us-east-1"
+        cfg["providers"] = {provider: {"settings": settings}}
     return cfg
 
 
